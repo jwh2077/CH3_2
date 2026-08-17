@@ -6,6 +6,7 @@
 #include "EnhancedInputComponent.h"
 #include "Camera/CameraComponent.h"
 #include "GameFramework/SpringArmComponent.h"
+#include "Components/CapsuleComponent.h"
 
 // Sets default values
 ACH3Pawn::ACH3Pawn()
@@ -13,7 +14,7 @@ ACH3Pawn::ACH3Pawn()
  	// Set this pawn to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
 
-	SceneRoot = CreateDefaultSubobject <USceneComponent>(TEXT("SceneRoot"));
+	SceneRoot = CreateDefaultSubobject <UCapsuleComponent>(TEXT("SceneRoot"));
 	SetRootComponent(SceneRoot);
 
 	SpringArmComp = CreateDefaultSubobject<USpringArmComponent>(TEXT("SpringArm"));
@@ -80,11 +81,13 @@ void ACH3Pawn::Move(const FInputActionValue& value)
 	if (!FMath::IsNearlyZero(MoveInput.X))
 	{
 		AddActorLocalOffset(FVector(MoveInput.X * Speed, 0.0f, 0.0f));
+
 	}
 
 	if (!FMath::IsNearlyZero(MoveInput.Y))
 	{
 		AddActorLocalOffset(FVector(0.0f, MoveInput.Y * Speed, 0.0f));
+
 	}
 }
 

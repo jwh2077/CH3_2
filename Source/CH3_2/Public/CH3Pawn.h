@@ -9,6 +9,7 @@
 class USpringArmComponent;
 class UCameraComponent;
 class USkeletalMesh;
+class UCapsuleComponent;
 struct FInputActionValue;
 
 UCLASS()
@@ -21,7 +22,7 @@ public:
 	ACH3Pawn();
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Root")
-	USceneComponent* SceneRoot;
+	UCapsuleComponent* SceneRoot;
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Camera")
 	USpringArmComponent* SpringArmComp;
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Camera")
